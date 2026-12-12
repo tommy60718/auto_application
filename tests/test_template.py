@@ -81,6 +81,18 @@ class TemplateTest(unittest.TestCase):
             self.assertIn(instruction, readme)
         self.assertIn("docs/documentation.md", (ROOT / "AGENTS.md").read_text())
 
+    def test_onboarding_builds_empty_site_before_personalization(self):
+        readme = (ROOT / "README.md").read_text()
+        steps = re.split(r"(?m)^### [1-5]\. ", readme)[1:]
+        self.assertEqual(len(steps), 5)
+        self.assertTrue(steps[0].startswith("Codex: build and test your private Application Site"))
+        self.assertIn("Leave production empty", steps[0])
+        self.assertIn("synthetic data", steps[0])
+        self.assertNotIn("local/sources.json", steps[0])
+        self.assertIn("seed only my Site's production catalog", steps[1])
+        self.assertIn("screening/PUBLISHER.md", steps[1])
+        self.assertIn("approved production policy and catalog from Step 2", steps[2])
+
     def test_doc_links_exist(self):
         for path in ROOT.rglob("*.md"):
             if any(part in ("local", ".git") for part in path.relative_to(ROOT).parts) or path.name == "personal_preference.md":
