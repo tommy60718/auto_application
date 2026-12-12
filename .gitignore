@@ -1,0 +1,16 @@
+# Personal settings and generated material
+/personal_preference.md
+/local/
+.env
+.env.*
+*.pem
+*.key
+*.sqlite*
+*.pdf
+*.docx
+.DS_Store
+__pycache__/
+node_modules/
+dist/
+.openai/
+.wrangler/

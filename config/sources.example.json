@@ -1,0 +1,300 @@
+{
+  "sources": [
+    {
+      "id": "source-nvidia",
+      "name": "NVIDIA",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+      "group": "watchlist",
+      "order": 1,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-tesla",
+      "name": "Tesla",
+      "url": "https://www.tesla.com/careers",
+      "group": "watchlist",
+      "order": 2,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-toyota-research-institute",
+      "name": "Toyota Research Institute",
+      "url": "https://www.tri.global/careers",
+      "group": "watchlist",
+      "order": 3,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-honda-research-institute-usa",
+      "name": "Honda Research Institute USA",
+      "url": "https://usa.honda-ri.com/intern-positions",
+      "group": "watchlist",
+      "order": 4,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-physical-intelligence",
+      "name": "Physical Intelligence",
+      "url": "https://www.pi.website/join-us",
+      "group": "watchlist",
+      "order": 5,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-skild-ai",
+      "name": "Skild AI",
+      "url": "https://www.skild.ai/career",
+      "group": "watchlist",
+      "order": 6,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-figure-ai",
+      "name": "Figure AI",
+      "url": "https://www.figure.ai/careers",
+      "group": "watchlist",
+      "order": 7,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-1x",
+      "name": "1X",
+      "url": "https://www.1x.tech/careers",
+      "group": "watchlist",
+      "order": 8,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-boston-dynamics",
+      "name": "Boston Dynamics",
+      "url": "https://bostondynamics.com/careers/",
+      "group": "watchlist",
+      "order": 9,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-apptronik",
+      "name": "Apptronik",
+      "url": "https://apptronik.com/careers/job-listings",
+      "group": "watchlist",
+      "order": 10,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-agility-robotics",
+      "name": "Agility Robotics",
+      "url": "https://www.agilityrobotics.com/careers",
+      "group": "watchlist",
+      "order": 11,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-amazon-robotics",
+      "name": "Amazon Robotics",
+      "url": "https://www.amazon.jobs/content/en/teams/ftr/amazon-robotics",
+      "group": "watchlist",
+      "order": 12,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-intrinsic",
+      "name": "Intrinsic",
+      "url": "https://www.intrinsic.ai/careers",
+      "group": "watchlist",
+      "order": 13,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-waymo",
+      "name": "Waymo",
+      "url": "https://careers.withwaymo.com/jobs/search/",
+      "group": "watchlist",
+      "order": 14,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-zoox",
+      "name": "Zoox",
+      "url": "https://zoox.com/careers",
+      "group": "watchlist",
+      "order": 15,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-aurora",
+      "name": "Aurora",
+      "url": "https://aurora.tech/careers",
+      "group": "watchlist",
+      "order": 16,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-nuro",
+      "name": "Nuro",
+      "url": "https://www.nuro.ai/careers",
+      "group": "watchlist",
+      "order": 17,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-waabi",
+      "name": "Waabi",
+      "url": "https://waabi.ai/careers",
+      "group": "watchlist",
+      "order": 18,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-applied-intuition",
+      "name": "Applied Intuition",
+      "url": "https://www.appliedintuition.com/careers",
+      "group": "watchlist",
+      "order": 19,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-woven-by-toyota",
+      "name": "Woven by Toyota",
+      "url": "https://woven.toyota/en/careers/",
+      "group": "watchlist",
+      "order": 20,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-torc-robotics",
+      "name": "Torc Robotics",
+      "url": "https://torc.ai/careers/",
+      "group": "watchlist",
+      "order": 21,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-bosch",
+      "name": "Bosch",
+      "url": "https://www.bosch.us/careers/start-your-career/students/",
+      "group": "watchlist",
+      "order": 22,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-gm-autonomy",
+      "name": "GM Autonomy",
+      "url": "https://search-careers.gm.com/en/teams/autonomy/",
+      "group": "watchlist",
+      "order": 23,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-skydio",
+      "name": "Skydio",
+      "url": "https://www.skydio.com/careers",
+      "group": "watchlist",
+      "order": 24,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-shield-ai",
+      "name": "Shield AI",
+      "url": "https://shield.ai/careers/",
+      "group": "watchlist",
+      "order": 25,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-odys-aviation",
+      "name": "Odys Aviation",
+      "url": "https://www.odysaviation.com/careers",
+      "group": "watchlist",
+      "order": 26,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-intuitive",
+      "name": "Intuitive",
+      "url": "https://careers.intuitive.com/en/",
+      "group": "watchlist",
+      "order": 27,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-google-deepmind",
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/careers/",
+      "group": "watchlist",
+      "order": 28,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-meta",
+      "name": "Meta",
+      "url": "https://www.metacareers.com/",
+      "group": "watchlist",
+      "order": 29,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-apple",
+      "name": "Apple",
+      "url": "https://www.apple.com/careers/us/",
+      "group": "watchlist",
+      "order": 30,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-toyota-north-america",
+      "name": "Toyota North America",
+      "url": "https://careers.toyota.com/us/en/students/",
+      "group": "watchlist",
+      "order": 31,
+      "mode": "official_board"
+    },
+    {
+      "id": "source-simplify",
+      "name": "Simplify Summer 2027",
+      "url": "https://github.com/SimplifyJobs/Summer2027-Internships",
+      "group": "priority",
+      "order": 1,
+      "mode": "aggregator"
+    },
+    {
+      "id": "source-gmail",
+      "name": "U-M Gmail — job alerts",
+      "url": "https://mail.google.com/",
+      "group": "priority",
+      "order": 2,
+      "mode": "gmail_alerts"
+    },
+    {
+      "id": "source-useno",
+      "name": "UseNo — Internship masterlist",
+      "url": "https://www.useno.app/resources/internship-masterlist",
+      "group": "priority",
+      "order": 3,
+      "mode": "aggregator"
+    },
+    {
+      "id": "source-linkedin",
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/",
+      "group": "open",
+      "order": 1,
+      "mode": "recommendations_and_search"
+    },
+    {
+      "id": "source-handshake",
+      "name": "Handshake",
+      "url": "https://app.joinhandshake.com/",
+      "group": "open",
+      "order": 2,
+      "mode": "recommendations_and_search"
+    },
+    {
+      "id": "source-jobright",
+      "name": "Jobright",
+      "url": "https://jobright.ai/jobs/recommend",
+      "group": "open",
+      "order": 3,
+      "mode": "recommendations_and_search"
+    }
+  ]
+}

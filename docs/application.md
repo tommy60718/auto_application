@@ -1,0 +1,9 @@
+# Application procedure
+
+## Purpose and boundary
+Codex processes the authorized queue on the applicant's computer. It uses their private facts and verified evidence, not guesses. See [local agent](../AGENTS.md) and [dashboard contract](dashboard.md).
+
+## Workflow
+1. **Read → select → claim.** Read the current request, private preferences, connector and all queue pages. Check the live employer role, eligibility, caps, and duplicates. Take an application claim before working on the form. Start with Candidates newest-first, then resumable On hold. Do not reapply to a Submitted role.
+2. **Prepare → verify → submit.** On the official portal, use exact verified facts, the approved browser profile and only attachments relevant to this form and authorized by the user. Click the credential field to surface trusted browser autofill where available; use a clearly matching account only. If allowed, create an account using the browser's secure generated-password flow, save it there, and verify email only for the specific request. Never expose credentials or codes. Don't guess answers, sign false declarations, or bypass human-only gates. Respect employer terms, including rules on assessments. Before submitting, check the open role, approvals, uploads, and final answers; write/read back a pending-submit checkpoint.
+3. **Reconcile → release → continue.** Verify a role-matched portal or email receipt before setting Submitted. If uncertain after Submit, do not retry based on an empty inbox; reconcile the portal first. If blocked, save On hold with role link, last good step, submit state, exact obstacle, next action and owner. After two failed ordinary recovery attempts (or earlier denial), move on. Keep required handoff tabs; release the claim. When the shared queue is unavailable, pause external application actions. End with confirmed submissions and unresolved roles, including required human actions.
