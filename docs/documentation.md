@@ -9,6 +9,7 @@ This is the rulebook for writing and maintaining **every** document in this repo
 - Put **purpose, boundary, and section map first**, then the high-level workflow or concept, then the details.
 - Group each meaningful responsibility into a few **deep modules**. Use subheadings for topics inside a module; don't scatter one responsibility across many sections.
 - Keep repo-wide routing in the [README document map](../README.md#document-map). Put details in their owning document; use embedded links from higher-level documents instead of copying rules. Each file states what it owns and what it delegates.
+- Preserve the heading order of both agent templates and the local agent's `When | Decision | Details` table. Put adopter-specific values in their ignored settings, not in AGENTS.md.
 - Keep the numbered topics and heading order of each template when generating a private copy. Fill within topics; use `Unverified` for unknown facts and `Pending` for undecided permissions. Use `Not applicable` only when confirmed.
 
 ## 2. Wording and evidence

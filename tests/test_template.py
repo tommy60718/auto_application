@@ -86,6 +86,8 @@ class TemplateTest(unittest.TestCase):
         steps = re.split(r"(?m)^### [1-5]\. ", readme)[1:]
         self.assertEqual(len(steps), 5)
         self.assertTrue(steps[0].startswith("Codex: build and test your private Application Site"))
+        self.assertIn("built-in **Sites** tool", steps[0])
+        self.assertIn("don't switch to external hosting", steps[0])
         self.assertIn("Leave production empty", steps[0])
         self.assertIn("synthetic data", steps[0])
         self.assertNotIn("local/sources.json", steps[0])
@@ -93,12 +95,29 @@ class TemplateTest(unittest.TestCase):
         self.assertIn("screening/PUBLISHER.md", steps[1])
         self.assertIn("approved production policy and catalog from Step 2", steps[2])
 
+    def test_agent_templates_keep_original_section_structure(self):
+        expected = {
+            "AGENTS.md": ("# Local application agent", "## Workflow",
+                          "## Rules and permissions", "## Maintenance"),
+            "screening/AGENTS.md": ("# Cloud screening agent", "## Purpose and boundary",
+                                    "## Workflow", "## Dashboard measures",
+                                    "## Shared operations and recovery"),
+        }
+        for rel, ordered in expected.items():
+            text = (ROOT / rel).read_text()
+            self.assertEqual(tuple(headings(text)), ordered)
+            self.assertNotRegex(text, r"(?i)yang.sen|liaminus|Four_Tabs_Always_open|/Users/")
+        self.assertIn("| When | Decision | Details |", (ROOT / "AGENTS.md").read_text())
+
     def test_doc_links_exist(self):
         for path in ROOT.rglob("*.md"):
             if any(part in ("local", ".git") for part in path.relative_to(ROOT).parts) or path.name == "personal_preference.md":
                 continue
             content = path.read_text()
-            self.assertTrue(headings(content)[1].startswith("## Purpose"), path)
+            if path != ROOT / "AGENTS.md":
+                self.assertTrue(headings(content)[1].startswith("## Purpose"), path)
+            else:
+                self.assertIn("[Workflow](#workflow)", content.split("## Workflow", 1)[0])
             self.assertRegex(content, r"\| Term(?: or symbol)? \|", path)
             for link in re.findall(r"\]\(([^\s)]+)\)", content):
                 local, _, anchor = link.partition("#")

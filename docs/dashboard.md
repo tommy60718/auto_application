@@ -9,7 +9,7 @@ Start with [views and data](#1-data-and-views), then [write rules](#coordination
 | --- | --- |
 | Dashboard / MCP; claim / revision / fence | [Shared terms](documentation.md#shared-terms) |
 | Active | Display state derived from a live application claim; see [role queue](#1-data-and-views). |
-| Complete / Partial / Blocked | [Screening coverage definitions](../screening/AGENTS.md#2-browser-and-coverage) |
+| Complete / Partial / Blocked | [Screening coverage definitions](../screening/AGENTS.md#dashboard-measures) |
 
 ## 1. Data and views
 | View | Layout and behavior |
