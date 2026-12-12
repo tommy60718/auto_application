@@ -16,6 +16,7 @@ Copy to ignored `local/connection.md`. Record connection details in [§1](#1-das
 - Connector name:
 - Test dataset label:
 - Production dataset label:
+- Local Codex plugin read and isolated backend checks:
 
 ## 2. Dot schedule and verification
 
@@ -24,4 +25,5 @@ Copy to ignored `local/connection.md`. Record connection details in [§1](#1-das
 - Screening days and hours:
 - Notification destination:
 - Automation link:
-- Last verified test run and blockers: [acceptance tests](../docs/dashboard.md#isolated-acceptance-test).
+- Dot plugin read, isolated writer check and actual scheduled test result:
+- Latest blockers and recovery: [acceptance tests](../docs/dashboard.md#isolated-acceptance-test).

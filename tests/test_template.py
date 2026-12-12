@@ -77,7 +77,7 @@ class TemplateTest(unittest.TestCase):
         readme = (ROOT / "README.md").read_text()
         self.assertEqual(sum(line.startswith("> ") for line in readme.splitlines()), 5)
         for instruction in ("short batches", "heading order", "terms table", "export markers",
-                            "without changing its headings", "screening/PUBLISHER.md"):
+                            "screening/PUBLISHER.md"):
             self.assertIn(instruction, readme)
         self.assertIn("docs/documentation.md", (ROOT / "AGENTS.md").read_text())
 
@@ -89,11 +89,29 @@ class TemplateTest(unittest.TestCase):
         self.assertIn("built-in **Sites** tool", steps[0])
         self.assertIn("don't switch to external hosting", steps[0])
         self.assertIn("Leave production empty", steps[0])
-        self.assertIn("synthetic data", steps[0])
+        self.assertIn("site/index.html", steps[0])
+        self.assertNotIn("Dot access", steps[0])
+        contract = (ROOT / "docs/dashboard.md").read_text()
+        self.assertIn("without changing its headings", contract)
+        self.assertIn("In test only, add a fake role/source", contract)
+        self.assertIn("Run one isolated scheduled check", contract)
         self.assertNotIn("local/sources.json", steps[0])
-        self.assertIn("seed only my Site's production catalog", steps[1])
+        self.assertIn("If the connection is pending", steps[1])
         self.assertIn("screening/PUBLISHER.md", steps[1])
-        self.assertIn("approved production policy and catalog from Step 2", steps[2])
+        self.assertIn("from Dot cloud", steps[2])
+        self.assertIn("Only enable recurring screening after the checks pass", steps[2])
+        self.assertIn("do not submit", steps[3])
+        self.assertIn("Keep unrelated catalog, schedule and application state unchanged", steps[4])
+
+    def test_site_reference_is_offline_and_data_free(self):
+        page = (ROOT / "site/index.html").read_text()
+        self.assertIn("Layout reference · sample data only", page)
+        self.assertNotRegex(page, r"(?i)https?://|\bfetch\(|localStorage|document\.cookie|<form")
+        for item in ("Application tracker.", "Source directory", "Screening preferences",
+                     "Candidates added", "Last attempt time", "Last success time"):
+            self.assertIn(item, page)
+        self.assertEqual(re.findall(r'class="role" aria-label="([^"]+)"', page),
+                         ["Active", "Candidates", "On hold", "Excluded", "Submitted"])
 
     def test_agent_templates_keep_original_section_structure(self):
         expected = {

@@ -14,7 +14,7 @@ This is the rulebook for writing and maintaining **every** document in this repo
 
 ## 2. Wording and evidence
 
-- Be highly concise and beginner-friendly without omitting rules, steps, decisions or stop conditions. Use bullets for actions and tables for lookups and decisions.
+- Write for a first-time reader. Use short sentences and everyday words; spell out any tool label the reader needs and explain it the first time. Be highly concise without leaving out a rule, decision, step or stop condition. Use bullets for actions and tables for lookups and decisions.
 - Use consistent terms and symbols. Include a short terms table for specialized labels the reader needs, linking shared terms to the canonical table below. Define document-specific terms where they are owned.
 - Link each main rule, important term or factual claim to its authoritative source next to the point. Use repo-relative links (with section anchors where helpful), official references for external facts, and private evidence links only in ignored files. An unverified claim is not evidence.
 
@@ -34,4 +34,5 @@ This is the rulebook for writing and maintaining **every** document in this repo
 
 1. Find the owning file in the [document map](../README.md#document-map); change the rule only there. Update links and templates as needed.
 2. Verify the structure, terms, embedded evidence and privacy. If a topic changes, update the template and its format checks together. Never commit a filled-in profile or private connection details.
-3. Run `python3 -m unittest discover -s tests` for the repo. For a filled-in local copy, also run `python3 tools/export_screening.py --check-format`. These check structure and the exporter; editorial review and [live acceptance tests](dashboard.md#isolated-acceptance-test) are separate.
+3. Walk a new adopter through the changed prompt: check who runs it, what must already exist, how it proves success, and what to do if access is missing. Keep local previews, isolated tests and live proof distinct.
+4. Run `python3 -m unittest discover -s tests` for the repo. For a filled-in local copy, also run `python3 tools/export_screening.py --check-format`. These check structure and the exporter; editorial review and [live acceptance tests](dashboard.md#isolated-acceptance-test) are separate.
