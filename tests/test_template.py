@@ -1,19 +1,27 @@
 import hashlib
+import urllib.parse
 import json
 import pathlib
 import re
 import subprocess
 import tempfile
 import unittest
-from tools.export_screening import build, validate_sources
+from tools.export_screening import build, check_profile_format, headings, validate_sources
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SAMPLE = (ROOT / "personal_preference.example.md").read_text()
 INSTRUCTIONS = (ROOT / "screening/AGENTS.md").read_text()
 CATALOG = json.loads((ROOT / "config/sources.example.json").read_text())
-FILLED = (SAMPLE.replace("REPLACE_ME", "Robotics")
-          .replace("YYYY-MM-DD", "2027-06-01")
-          .replace("YYYY-MM", "2028-05"))
+START = "<!-- SCREENING_EXPORT_START -->"
+END = "<!-- SCREENING_EXPORT_END -->"
+EMPTY = json.loads(SAMPLE.split(START, 1)[1].split(END, 1)[0].strip().removeprefix("```json").removesuffix("```"))
+SYNTHETIC = dict(EMPTY, locations=["Test location"], terms=["Test term"],
+                 earliest_start="2027-06-01", latest_end="2027-08-01",
+                 degree_level="Test degree", expected_graduation="2028-05",
+                 role_priorities=["Robotics"], screening_keywords=["Robotics"],
+                 posting_age_days=10)
+FILLED = re.sub(r"```json\n.*?\n```", lambda _: "```json\n" + json.dumps(SYNTHETIC, indent=2)
+                + "\n```", SAMPLE, flags=re.S)
 
 class TemplateTest(unittest.TestCase):
     def test_seed_and_protected_sources(self):
@@ -48,13 +56,48 @@ class TemplateTest(unittest.TestCase):
                            check=True, capture_output=True)
             self.assertNotIn("private@", (base / "local/screening-package.json").read_text())
 
+    def test_template_owns_empty_topics_and_keeps_shape(self):
+        self.assertTrue(all(value is None or value == [] for value in EMPTY.values()))
+        for heading in ("## 1. Role screening rules",
+                        "## 2. Application facts and execution",
+                        "## 3. Evidence sources and claims",
+                        "### 2.4 Reusable application-form answers",
+                        "#### Transcript evidence"):
+            self.assertIn(heading, headings(SAMPLE))
+        check_profile_format(FILLED, SAMPLE)
+        for broken in (FILLED.replace("Role screening rules", "Criteria"),
+                       FILLED.replace("| Term | Reference |", "")):
+            with self.assertRaises(ValueError):
+                check_profile_format(broken, SAMPLE)
+        rendered = build(FILLED, INSTRUCTIONS)["preferences_markdown"]
+        self.assertIn("## 1. Role screening rules", rendered)
+        self.assertNotIn("Application facts", rendered)
+
+    def test_readme_prompts_preserve_the_templates(self):
+        readme = (ROOT / "README.md").read_text()
+        self.assertEqual(sum(line.startswith("> ") for line in readme.splitlines()), 5)
+        for instruction in ("short batches", "heading order", "terms table", "export markers",
+                            "without changing its headings", "screening/PUBLISHER.md"):
+            self.assertIn(instruction, readme)
+        self.assertIn("docs/documentation.md", (ROOT / "AGENTS.md").read_text())
+
     def test_doc_links_exist(self):
-        for rel in ["README.md", "AGENTS.md", "docs/application.md", "screening/AGENTS.md", "screening/PUBLISHER.md"]:
-            path = ROOT / rel
-            for link in re.findall(r"\]\(([^\s)]+)\)", path.read_text()):
-                local = link.split("#")[0]
-                if local and "://" not in local:
-                    self.assertTrue((path.parent / local).exists(), f"{rel}: {link}")
+        for path in ROOT.rglob("*.md"):
+            if any(part in ("local", ".git") for part in path.relative_to(ROOT).parts) or path.name == "personal_preference.md":
+                continue
+            content = path.read_text()
+            self.assertTrue(headings(content)[1].startswith("## Purpose"), path)
+            self.assertRegex(content, r"\| Term(?: or symbol)? \|", path)
+            for link in re.findall(r"\]\(([^\s)]+)\)", content):
+                local, _, anchor = link.partition("#")
+                if "://" in local:
+                    continue
+                target = (path.parent / local) if local else path
+                self.assertTrue(target.exists(), f"{path}: {link}")
+                if anchor and target.suffix == ".md":
+                    slugs = {re.sub(r"[^\w -]", "", title.split(" ", 1)[1].lower()).replace(" ", "-")
+                             for title in headings(target.read_text())}
+                    self.assertIn(urllib.parse.unquote(anchor), slugs, f"{path}: {link}")
 
 if __name__ == "__main__":
     unittest.main()

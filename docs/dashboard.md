@@ -1,9 +1,17 @@
 # Private Site dashboard contract
 
-## Purpose and boundary
-One independently owned ChatGPT Site + D1 database per applicant. The browser dashboard is read-only; both agents use the same authenticated Site MCP connector. No public endpoint, personal form answers, browser credentials, or private mail content in storage. This starter defines the contract; the onboarding prompt provisions the user's own implementation. Never connect someone to the template author's Site.
+## Purpose, boundary and section map
+One independently owned ChatGPT Site + D1 database per applicant. The browser dashboard is read-only; both agents use the same authenticated Site MCP connector. No public endpoint, personal form answers, browser credentials or private mail content in storage. This is the implementation contract; never reuse another applicant's Site.
 
-## Views and data
+Start with [views and data](#1-data-and-views), then [write rules](#coordination-contract) and [tests](#isolated-acceptance-test). The [README setup prompts](../README.md#setup-prompts) guide deployment.
+
+| Term | Reference |
+| --- | --- |
+| Dashboard / MCP; claim / revision / fence | [Shared terms](documentation.md#shared-terms) |
+| Active | Display state derived from a live application claim; see [role queue](#1-data-and-views). |
+| Complete / Partial / Blocked | [Screening coverage definitions](../screening/AGENTS.md#2-browser-and-coverage) |
+
+## 1. Data and views
 - Role queue: Active (derived while application claim held), Candidates, On hold, Excluded, Submitted. Preserve confirmed submission history. Show organization, title, requisition, source, safe job URL, status, and screening/application notes.
 - Separate Sources tab: configurable ID, URL, discovery mode, order, enabled state, cumulative Candidates added, Last attempt, Last success, coverage status and resume point.
 - Store source directory and scan checkpoints, queue rows, leases/versions, and published policy pairs. Isolate explicitly synthetic test data from production. Do not expose secrets in read responses or UI.

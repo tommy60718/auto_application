@@ -1,9 +1,22 @@
-# Publish the screening copy
+# Mac screening-copy publisher
 
-## Purpose and boundary
-Publish only [screening instructions](AGENTS.md) and the explicitly approved screening fields in [personal preferences](../personal_preference.example.md). The Mac's private master stays local. Publish after authorized screening edits; use the last verified cloud copy offline.
+## Purpose, boundary and section map
 
-## Workflow
-1. Run `python3 tools/export_screening.py` from the repo. It creates `local/screening-package.json` with the payload and per-document hashes. Review it before publishing: no résumé, form answers, contact info, secrets, or private email.
-2. Connect to the user's private Site, read the current policy head and confirm the dataset and expected revision. A failed read is not revision zero. If both content hashes already match, no-op. Otherwise publish the pair as one revision using compare-and-set (write only if the revision still matches).
-3. Read back and compare both hashes and the active revision; recapture local files if modified during publication. Verify Dot can read the pair without the Mac. On error or conflict stop, preserve the last good copy, and report synchronization pending. Never upload the full master.
+Publish only the [Dot instructions](AGENTS.md) and the marked fields in the [preference template](../personal_preference.example.md#screening-export-fields) as filled and approved by the user. The private master stays local. Start with [capture and publish](#1-capture-publish-and-verify) and use [recovery](#2-triggers-and-recovery) if needed.
+
+| Term | Reference |
+| --- | --- |
+| Revision | [Shared terms](../docs/documentation.md#shared-terms) |
+| Compare-and-set | Write only if the current revision still matches the one read. See [dashboard contract](../docs/dashboard.md#coordination-contract). |
+| Content hash | A fingerprint used to verify exact published text. See [exporter](../tools/export_screening.py). |
+
+## 1. Capture, publish and verify
+
+1. Run `python3 tools/export_screening.py`. Review the generated `local/screening-package.json`: no résumé, private form answers, contact info, secrets or private mail.
+2. Read the intended private Site's policy head and confirm dataset and expected revision. A failed read is not revision zero. If both content hashes match, do nothing; otherwise publish them together using compare-and-set.
+3. Read back both hashes and the active revision. Recapture if local files changed during publication. Verify Dot can read the pair without the Mac.
+
+## 2. Triggers and recovery
+
+- Run after an authorized edit to screening instructions or published fields. Private-only edits do not require cloud publication; catalog changes use the separate [catalog operations](../docs/dashboard.md#coordination-contract).
+- If verification fails or a revision conflicts, preserve the last known good pair, report synchronization pending, and reload before retrying. Never upload the full master.

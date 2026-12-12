@@ -1,3 +1,27 @@
 # Private connection checklist
 
-Copy to `local/connection.md`. Record the user's own Site URL, connector name, production/test dataset labels and protected tab group name. Record the IANA time zone, desired schedule, and verified test run outcome. Store no credentials here; connect using the approved sign-in tools. Leave unsupported features unconfigured and note the blocker.
+## Purpose, boundary and section map
+
+Copy to ignored `local/connection.md`. Record connection details in [§1](#1-dashboard-connection) and schedule and verification details in [§2](#2-dot-schedule-and-verification). This file does not store credentials, personal preferences or workflow rules.
+
+| Term | Reference |
+| --- | --- |
+| Dashboard / MCP; Dot | [Shared terms](../docs/documentation.md#shared-terms) |
+| Test / production | Separate datasets described in the [dashboard contract](../docs/dashboard.md#1-data-and-views). |
+| IANA time zone | A named zone, e.g. `America/Detroit` ([IANA database](https://www.iana.org/time-zones)). |
+
+## 1. Dashboard connection
+
+- Private Site URL:
+- Connector name:
+- Test dataset label:
+- Production dataset label:
+
+## 2. Dot schedule and verification
+
+- Protected tab group:
+- IANA time zone:
+- Screening days and hours:
+- Notification destination:
+- Automation link:
+- Last verified test run and blockers: [acceptance tests](../docs/dashboard.md#isolated-acceptance-test).

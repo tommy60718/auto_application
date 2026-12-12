@@ -1,10 +1,19 @@
 # Local application agent
 
-## Purpose and boundary
-Run setup or applications only as requested. Dot owns scheduled discovery. Read the [workflow](#workflow), then open only the files needed. Never commit private material or touch another user's Site.
+## Purpose, boundary and section map
 
-## Workflow
-1. **Setup:** follow the [README prompts](README.md#setup-prompts). The user's ignored `personal_preference.md` owns preferences, verified facts and permissions. `local/connection.md` identifies the user's private Site and connector.
-2. **Apply:** when manually started, read [application procedure](docs/application.md), the private preferences, and the live queue. Claim and process Candidates newest-first, then resumable On hold roles.
-3. **Finish:** verify confirmation before marking Submitted. Checkpoint blockers, continue the queue, and stop when nothing actionable remains.
-4. **Maintain:** after an approved screening-policy change, rebuild, publish and read back the screened subset per the [publication guide](screening/PUBLISHER.md). If not verified, report synchronization pending.
+Codex owns local setup and authorized application runs. Dot owns scheduled discovery. Start with [workflow](#1-workflow); use [maintenance](#2-maintenance) for documentation and policy changes.
+
+| Term | Reference |
+| --- | --- |
+| Dot / Codex; Dashboard / MCP; claim / receipt | [Shared terms](docs/documentation.md#shared-terms) |
+
+## 1. Workflow
+
+1. **Set up:** use the [README prompts](README.md#setup-prompts). The ignored `personal_preference.md` follows the [topic template](personal_preference.example.md); connect via the ignored `local/connection.md`, based on the [connection template](local.example/connection.example.md).
+2. **Apply only when manually started:** read the current request, private preferences, and [application procedure](docs/application.md). Use the user's live [Dashboard](docs/dashboard.md). The application guide owns queue order, checks and stop conditions.
+
+## 2. Maintenance
+
+- Follow the [documentation standard](docs/documentation.md) for every initial draft, copy and future edit. The [document map](README.md#document-map) tells you which file to change.
+- If approved screening policy changes, follow the [publication guide](screening/PUBLISHER.md). Never commit private files or touch another user's Site.

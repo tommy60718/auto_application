@@ -1,9 +1,23 @@
-# Application procedure
+# Application run guide
 
-## Purpose and boundary
-Codex processes the authorized queue on the applicant's computer. It uses their private facts and verified evidence, not guesses. See [local agent](../AGENTS.md) and [dashboard contract](dashboard.md).
+## Purpose, boundary and section map
 
-## Workflow
-1. **Read → select → claim.** Read the current request, private preferences, connector and all queue pages. Check the live employer role, eligibility, caps, and duplicates. Take an application claim before working on the form. Start with Candidates newest-first, then resumable On hold. Do not reapply to a Submitted role.
-2. **Prepare → verify → submit.** On the official portal, use exact verified facts, the approved browser profile and only attachments relevant to this form and authorized by the user. Click the credential field to surface trusted browser autofill where available; use a clearly matching account only. If allowed, create an account using the browser's secure generated-password flow, save it there, and verify email only for the specific request. Never expose credentials or codes. Don't guess answers, sign false declarations, or bypass human-only gates. Respect employer terms, including rules on assessments. Before submitting, check the open role, approvals, uploads, and final answers; write/read back a pending-submit checkpoint.
-3. **Reconcile → release → continue.** Verify a role-matched portal or email receipt before setting Submitted. If uncertain after Submit, do not retry based on an empty inbox; reconcile the portal first. If blocked, save On hold with role link, last good step, submit state, exact obstacle, next action and owner. After two failed ordinary recovery attempts (or earlier denial), move on. Keep required handoff tabs; release the claim. When the shared queue is unavailable, pause external application actions. End with confirmed submissions and unresolved roles, including required human actions.
+Codex owns role preparation, submission and reconciliation when the user starts a run. This guide does not define the user's facts or permissions. Follow [the run sequence](#1-prepare-and-submit) then [reconcile and recover](#2-reconcile-recover-and-report).
+
+| Term | Reference |
+| --- | --- |
+| Requisition / receipt; claim | [Shared terms](documentation.md#shared-terms) |
+| Candidates / On hold / Submitted | [Queue states](dashboard.md#1-data-and-views) |
+| Pending-submit checkpoint | A saved record of what was verified and what is about to be submitted. See [step 3](#1-prepare-and-submit). |
+
+## 1. Prepare and submit
+
+1. **Read → select → claim.** Read the request, the [private preference topics](../personal_preference.example.md) as filled by the user, the [connection settings](../local.example/connection.example.md) as configured, and all queue pages. Recheck the live employer posting, eligibility, caps and duplicates. Claim the role as the application writer per the [Dashboard contract](dashboard.md#coordination-contract). Start with Candidates newest-first, then resumable On hold. Never reapply to Submitted.
+2. **Fill the form.** Use the official portal and only verified answers and authorized files. Use a clearly matching account via trusted browser autofill; focus the credential field to surface it if needed. If authorized, create an account with the browser's generated-password flow, save it there and verify only the relevant email. Never expose credentials or codes. Do not guess, make false declarations or bypass human-only gates. Follow employer terms, including assessment rules.
+3. **Check → checkpoint → submit.** Before submitting, verify the role, authorization, uploads and final answers. Write and read back the pending-submit checkpoint. Submit only within the user's confirmed permission.
+
+## 2. Reconcile, recover and report
+
+- **Confirmed:** verify a role-matched receipt before setting Submitted. If uncertain after Submit, reconcile with the portal before any retry; an empty inbox is not proof of failure.
+- **Blocked:** save On hold with role link, last good step, submit state, blocker, next action and owner. After two failed ordinary recovery attempts, or earlier if denied, move on. Preserve handoff tabs and release the claim. If the shared queue is unavailable, pause external application actions.
+- **Done:** stop when no authorized step remains actionable. Report confirmed submissions separately from unresolved roles and human actions.

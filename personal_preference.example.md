@@ -1,31 +1,72 @@
-# Personal preferences (example, no personal data)
+# Personal preferences
 
-Copy to `personal_preference.md`. Replace placeholders only with the applicant's answers or verified evidence. Leave unknowns unknown. Everything outside the marked export block stays local.
+## Purpose, boundary and section map
 
-## Screening policy (approved for publication to my private Site)
+This is the topic-only template for the ignored `personal_preference.md`. It owns the applicant's facts, preferences and permissions. Only the marked block in [§1](#1-role-screening-rules) can be published. Keep [§2](#2-application-facts-and-execution) and [§3](#3-evidence-sources-and-claims) local. Source roster, automation and agent procedures live in the [README document map](README.md#document-map).
+
+### Terms
+
+| Term | Reference |
+| --- | --- |
+| Fact / preference / permission; Unverified / Pending | [Shared terms](docs/documentation.md#shared-terms) |
+| Screening export | [Publication guide](screening/PUBLISHER.md) |
+| Requisition / receipt | [Shared terms](docs/documentation.md#shared-terms) |
+
+## 1. Role screening rules
+
+### 1.1 Career fit and exclusions
+
+### 1.2 Eligibility, timing and posting age
+
+### 1.3 Discovery sources and scoped exceptions
+
+- Approved catalog: [source seed](config/sources.example.json); the user's approved copy is `local/sources.json`.
+
+#### Screening export fields
 
 <!-- SCREENING_EXPORT_START -->
 ```json
 {
-  "locations": ["REPLACE_ME"],
-  "terms": ["REPLACE_ME"],
-  "earliest_start": "YYYY-MM-DD",
-  "latest_end": "YYYY-MM-DD",
-  "degree_level": "REPLACE_ME",
-  "expected_graduation": "YYYY-MM",
-  "role_priorities": ["REPLACE_ME"],
+  "locations": [],
+  "terms": [],
+  "earliest_start": null,
+  "latest_end": null,
+  "degree_level": null,
+  "expected_graduation": null,
+  "role_priorities": [],
   "excluded_roles": [],
-  "screening_keywords": ["REPLACE_ME"],
-  "posting_age_days": 10
+  "screening_keywords": [],
+  "posting_age_days": null
 }
 ```
 <!-- SCREENING_EXPORT_END -->
 
-## Private application profile (never exported)
+## 2. Application facts and execution
 
-- Identity and contact: legal/preferred name, preferred recruiting email, phone/address if needed.
-- Education, availability and evidence: school, degree, expected graduation; cumulative GPA only from the relevant record; local résumé and transcript paths; link experience claims to actual work.
-- Work authorization: verified current facts and exact answers by question and jurisdiction. A future plan is not present authorization. Do not infer or represent unverified facts.
-- Application preferences: relocation, work style, locations, employer caps, role-specific exceptions, answers and supporting evidence.
-- Permission matrix (default pending): sign-in, account creation, email verification, file uploads, routine truthful agreements, and application submissions. Record scope and limits for each. Offers, contracts, uncertainty, required verification or human-only steps are separate.
-- Files and accounts: approved browser profile and application artifacts under `local/` or other private paths. Do not place passwords, codes or tokens here.
+### 2.1 Submission objective and answer logic
+
+#### 2.1.1 Answers and factual limits
+
+#### 2.1.2 Permissions and approval limits
+
+#### 2.1.3 Consents and account access
+
+### 2.2 Work authorization and internship plan
+
+### 2.3 Identity, education and availability
+
+### 2.4 Reusable application-form answers
+
+### 2.5 Application files and cover letters
+
+### 2.6 Accounts, sign-in and verification
+
+### 2.7 Brief self-introduction
+
+## 3. Evidence sources and claims
+
+### 3.1 Source lookup
+
+#### Transcript evidence
+
+### 3.2 Claim boundaries

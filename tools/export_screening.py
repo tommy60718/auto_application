@@ -20,6 +20,17 @@ SECRET = re.compile(r"@|\b(?:password|passcode|bearer|api[_ -]?key|secret[_ -]?k
 def sha(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
+def headings(markdown):
+    """Keep the ordered topic names while ignoring examples in fenced blocks."""
+    plain = re.sub(r"(?ms)^```[^\n]*\n.*?^```[ \t]*$", "", markdown)
+    return re.findall(r"(?m)^#{1,6} .+$", plain)
+
+def check_profile_format(master, template):
+    if headings(master) != headings(template):
+        raise ValueError("Keep the numbered topics and exact heading order in personal_preference.example.md.")
+    if "| Term | Reference |" not in master:
+        raise ValueError("Keep the terms table from personal_preference.example.md.")
+
 def build(master, instructions):
     matches = re.findall(BLOCK, master, re.S)
     if (len(matches) != 1 or master.count("<!-- SCREENING_EXPORT_START -->") != 1
@@ -56,9 +67,25 @@ def build(master, instructions):
         raise ValueError("Start must be no later than end.")
     if type(data["posting_age_days"]) is not int or not 1 <= data["posting_age_days"] <= 365:
         raise ValueError("Posting age must be an integer from 1 to 365.")
-    prefs = "# Approved screening preferences\n\n" + "\n".join(
-        f"- {key}: {json.dumps(value, ensure_ascii=False)}" for key, value in sorted(data.items())
-    ) + "\n"
+    modules = (
+        ("1.1 Career fit and exclusions", ("role_priorities", "excluded_roles")),
+        ("1.2 Eligibility, timing and posting age", ("locations", "terms", "earliest_start",
+          "latest_end", "degree_level", "expected_graduation", "posting_age_days")),
+        ("1.3 Discovery sources and scoped exceptions", ("screening_keywords",)),
+    )
+    prefs = ("# Approved screening preferences\n\n"
+             "## Purpose, boundary and section map\n\n"
+             "This cloud copy contains only approved screening criteria. "
+             "Use it with the paired instructions and the Dashboard's approved source catalog. "
+             "See [§1](#1-role-screening-rules) for fit, eligibility and discovery.\n\n"
+             "| Term | Meaning |\n| --- | --- |\n"
+             "| Posting age | Maximum days since the employer's verified posting or repost. |\n"
+             "| Screening keywords | Terms for the required independent role searches. |\n\n"
+             "## 1. Role screening rules\n")
+    for title, keys in modules:
+        prefs += f"\n### {title}\n\n" + "".join(
+            f"- {key}: {json.dumps(data[key], ensure_ascii=False)}\n" for key in keys
+        )
     return {"schema_version": 1, "master_sha256": sha(master),
             "instructions_markdown": instructions, "preferences_markdown": prefs,
             "instructions_sha256": sha(instructions), "preferences_sha256": sha(prefs)}
@@ -85,12 +112,25 @@ def validate_sources(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-format", action="store_true", help="Check the local profile and optional connection headings without exporting.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     args = parser.parse_args()
     root = args.root.resolve()
     master, instructions = root / "personal_preference.md", root / "screening" / "AGENTS.md"
     try:
+        templates = Path(__file__).resolve().parent.parent
+        profile_template = (templates / "personal_preference.example.md").read_text(encoding="utf-8")
+        check_profile_format(master.read_text(encoding="utf-8"), profile_template)
+        connection = root / "local" / "connection.md"
+        if connection.exists():
+            example = templates / "local.example" / "connection.example.md"
+            if headings(connection.read_text(encoding="utf-8")) != headings(example.read_text(encoding="utf-8")):
+                raise ValueError("Keep the exact headings from the connection template.")
+        if args.check_format:
+            print("Local document structure matches the templates.")
+            return
         before = [p.read_bytes() for p in (master, instructions)]
+        check_profile_format(before[0].decode("utf-8"), profile_template)
         data = build(*(x.decode("utf-8") for x in before))
         validate_sources(json.loads((root / "local/sources.json").read_text(encoding="utf-8")))
         if before != [p.read_bytes() for p in (master, instructions)]:
